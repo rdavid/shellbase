@@ -59,7 +59,7 @@ BASE_RC_CON_TO=13
 BASE_RC_DIE_NO=10
 BASE_RC_MAXVAL=127
 BASE_SHOULD_CON=false
-BASE_VERSION=0.9.20261126
+BASE_VERSION=0.9.20261208
 
 # Removes every file other than mp3, m4a, and flac under the current directory,
 # then removes empty directories. Asks for confirmation first, and declining is
@@ -338,7 +338,7 @@ dng2jpg() {
 
 # Prints its arguments, handling -n, -e, and -ne the same in every shell,
 # unlike the built-in, whose flag handling varies. See:
-#  http://www.etalabs.net/sh_tricks.html
+#  https://web.archive.org/web/20261118101357/https://www.etalabs.net/sh_tricks.html
 # Uses variables in the printf format string:
 #  shellcheck disable=SC2059
 echo() {

@@ -31,7 +31,7 @@ BSH="$(
 	exit $err
 }
 readonly \
-	BASE_APP_VERSION=0.9.20261126 \
+	BASE_APP_VERSION=0.9.20261209 \
 	BASE_MIN_VERSION=0.9.20260707 \
 	BSH
 . "$BSH"
@@ -70,12 +70,10 @@ for f in ./container/*/Containerfile; do
 		--rm \
 		--rmi \
 		"$hsh" \
-		"$EXE" lint test || {
-		err=$?
-		ERR=$((ERR + 1))
-	}
+		"$EXE" lint test || err=$?
 	dur="$(chrono_sto run)" || die Unable to stop timer.
 	if [ "$err" -ne 0 ]; then
+		ERR=$((ERR + 1))
 		loge "$nme" "$dur", err="$err".
 	else
 		log "$nme" "$dur".

@@ -30,7 +30,7 @@
 :url-releases: https://github.com/rdavid/shellbase/releases
 :url-reuse: https://reuse.software/
 :url-sh0: https://mywiki.wooledge.org/BashPitfalls
-:url-sh1: http://www.etalabs.net/sh_tricks.html
+:url-sh1: https://web.archive.org/web/20261118101357/https://www.etalabs.net/sh_tricks.html
 :url-sh2: https://mywiki.wooledge.org/SignalTrap
 :url-sh3: https://www.grymoire.com/Unix/Sh.html
 :url-shellcheck: https://www.shellcheck.net/
