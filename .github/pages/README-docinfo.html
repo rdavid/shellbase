@@ -44,7 +44,13 @@ body {
 #site-footer .footer-left img { display: block; }
 #site-footer .footer-left a { color: var(--accent-orange) !important; }
 #site-footer .footer-links { display: flex; gap: 1.4em; }
-#site-footer .footer-links a { color: var(--fg-muted) !important; text-decoration: none; }
+#site-footer .footer-links a {
+  display: flex;
+  align-items: center;
+  color: var(--fg-muted) !important;
+  text-decoration: none;
+}
+#site-footer .footer-links svg { width: 1.15em; height: 1.15em; }
 #site-footer .footer-links a:hover { color: var(--accent-orange) !important; }
 #content p {
   text-align: justify;
