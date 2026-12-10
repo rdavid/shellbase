@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: tombi-toml/setup-tombi@v1.11.3
+      - uses: tombi-toml/setup-tombi@v1.11.4
         with:
           enable-cache: false
       - run: |
