@@ -15,20 +15,20 @@ RUN \
 		coreutils~=9.11 \
 		curl~=8.23 \
 		dash~=0.5 \
-		fish~=4.6 \
+		fish~=4.8 \
 		grep~=3.12 \
 		loksh~=7.9 \
-		oksh~=7.8 \
-		perl-utils~=5.42 \
+		oksh~=7.9 \
+		perl-utils~=5.44 \
 		shellcheck~=0.11 \
-		shfmt~=3.13 \
+		shfmt~=3.14 \
 		tcsh~=6.24 \
-		typos~=1.47 \
+		typos~=1.52 \
 		tzdata~=2026 \
 		util-linux~=2 \
-		vale-doc~=3.13 \
+		vale-doc~=3.25 \
 		yamllint~=1.38 \
-		yash~=2.60 \
+		yash~=2.61 \
 		zsh~=5.9 \
 	&& rm -fr /var/cache/apk/* \
 	&& adduser -D -u 1001 "$USER" "$USER" \
