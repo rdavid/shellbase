@@ -1,5 +1,8 @@
 # SPDX-FileCopyrightText: 2025-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Checks that the function links in README.adoc match the line numbers in
+# lib/base.sh.
 ---
 name: update
 'on':

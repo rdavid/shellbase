@@ -1,6 +1,8 @@
 # SPDX-FileCopyrightText: 2023-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
+# Builds an Arch Linux image with the tools the lint and test targets use.
+#
 # Multiple redirections compete for stdout:
 #  hadolint global ignore=SC2261
 FROM ghcr.io/rdavid/goredoer:0.9.20261212 as goredoer

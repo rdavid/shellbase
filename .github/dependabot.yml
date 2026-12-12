@@ -1,5 +1,8 @@
 # SPDX-FileCopyrightText: 2023-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Checks daily for new Containerfile base images and GitHub Actions. Each
+# dependency gets its own pull request after a seven-day cooldown.
 ---
 version: 2
 updates:

@@ -1,5 +1,8 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Lints the Makefile with checkmake. Fetches the release binary, verifies it
+# against a pinned checksum, and caches it by version.
 ---
 name: checkmake
 'on':

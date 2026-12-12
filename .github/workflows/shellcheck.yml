@@ -1,5 +1,8 @@
 # SPDX-FileCopyrightText: 2025-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Analyzes the redo targets, the scripts under app/, and lib/base.sh with
+# shellcheck.
 ---
 name: shellcheck
 'on':

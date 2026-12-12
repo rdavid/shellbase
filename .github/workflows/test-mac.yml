@@ -1,5 +1,8 @@
 # SPDX-FileCopyrightText: 2023-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Runs the lint and test targets on Apple silicon and Intel runners of two
+# macOS versions. GNU grep goes first on PATH, as app/update requires.
 ---
 name: test-mac
 'on':

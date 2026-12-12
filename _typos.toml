@@ -1,5 +1,7 @@
-# SPDX-FileCopyrightText: 2023-2025 David Rabkin
+# SPDX-FileCopyrightText: 2023-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Lists project words that typos must not flag as misspellings.
 [default.extend-words]
 doas = "doas"
 noet = "noet"

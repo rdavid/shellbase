@@ -1,6 +1,8 @@
 # SPDX-FileCopyrightText: 2023-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
+# Builds a Debian trixie image with the tools the lint and test targets use.
+#
 # Packages install unpinned, tracking Debian trixie's latest:
 #  hadolint global ignore=DL3008
 FROM ghcr.io/rdavid/goredoer:0.9.20261212 as goredoer

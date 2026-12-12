@@ -1,5 +1,8 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Checks the links in the scripts, workflows, and documentation with lychee.
+# A weekly run also catches links that break between commits.
 ---
 name: lychee
 'on':

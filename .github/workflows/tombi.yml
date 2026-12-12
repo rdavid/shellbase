@@ -1,5 +1,7 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Lints the TOML files with tombi.
 ---
 name: tombi
 'on':
