@@ -35,8 +35,8 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - run: |
           srv=https://github.com/siderolabs/conform
-          sum=b1fb68219577f49216170cc6f56ef9c8286a9a4f4a6a1e02cc5881319be683a4
-          ver=0.1.0-alpha.32
+          sum=a901c01b69abf349d250acfb5bb6846300f29e343b9a6f7baf7edb22f218b098
+          ver=0.1.0-alpha.33
           url=$srv/releases/download/v$ver/conform-linux-amd64
           curl \
             --fail \
