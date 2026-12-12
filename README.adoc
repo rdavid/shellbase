@@ -205,7 +205,10 @@ Some operating systems require administrative rights to write to
 ----
 REL=0.9.20261111
 SRC=https://github.com/rdavid/shellbase/archive/refs/tags/v$REL.tar.gz
-curl --location --silent $SRC |
+curl \
+  --location \
+  --silent \
+  $SRC |
   tar \
     --directory /usr/local/bin \
     --extract \
@@ -245,7 +248,10 @@ To try `shellbase` without installing it, source it straight from a release:
 REL=0.9.20261111
 SRC=https://github.com/rdavid/shellbase/archive/refs/tags/v$REL.tar.gz
 eval "$(
-  curl --location --silent $SRC |
+  curl \
+    --location \
+    --silent \
+    $SRC |
     tar \
       --extract \
       --gzip \
