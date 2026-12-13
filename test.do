@@ -18,7 +18,6 @@ BSH="$(
 }
 readonly \
 	BASE_APP_VERSION=0.9.20261214 \
-	BASE_MIN_VERSION=0.9.20231228 \
 	BSH
 . "$BSH"
 for sh in ash bash dash fish ksh oksh tcsh yash zsh; do

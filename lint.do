@@ -34,7 +34,6 @@ BSH="$(
 }
 readonly \
 	BASE_APP_VERSION=0.9.20261214 \
-	BASE_MIN_VERSION=0.9.20260707 \
 	BSH
 . "$BSH"
 cmd_runif actionlint
