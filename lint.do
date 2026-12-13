@@ -1,4 +1,3 @@
-# shellcheck shell=sh
 # vi: lbr noet sw=2 ts=2 tw=79 wrap
 # SPDX-FileCopyrightText: 2022-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
@@ -11,8 +10,8 @@
 # hands any further operands to it as positional parameters, so files after
 # the first would be silently skipped rather than checked.
 #
-# Variable appears unused and file not following:
-#  shellcheck disable=SC2034,SC1090
+# File not following and variable appears unused:
+#  shellcheck disable=SC1090,SC2034 shell=sh
 redo-ifchange \
 	./.conform.yaml \
 	./.github/*.yml \
@@ -34,7 +33,7 @@ BSH="$(
 	exit $err
 }
 readonly \
-	BASE_APP_VERSION=0.9.20261126 \
+	BASE_APP_VERSION=0.9.20261214 \
 	BASE_MIN_VERSION=0.9.20260707 \
 	BSH
 . "$BSH"

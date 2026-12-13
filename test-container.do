@@ -1,4 +1,3 @@
-# shellcheck shell=sh
 # vi: lbr noet sw=2 ts=2 tw=79 wrap
 # SPDX-FileCopyrightText: 2022-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
@@ -17,8 +16,8 @@
 # streams to the console through the shellbase loggers, and the script prints
 # OK to stdout for the redo target.
 #
-# Variable appears unused and file not following:
-#  shellcheck disable=SC2034,SC1090
+# File not following and variable appears unused:
+#  shellcheck disable=SC1090,SC2034 shell=sh
 redo-ifchange \
 	./app/* \
 	./container/*/Containerfile \
@@ -31,7 +30,7 @@ BSH="$(
 	exit $err
 }
 readonly \
-	BASE_APP_VERSION=0.9.20261209 \
+	BASE_APP_VERSION=0.9.20261214 \
 	BASE_MIN_VERSION=0.9.20260707 \
 	BSH
 . "$BSH"

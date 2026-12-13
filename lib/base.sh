@@ -1,4 +1,3 @@
-# shellcheck shell=sh
 # vi: lbr noet sw=2 ts=2 tw=79 wrap
 # SPDX-FileCopyrightText: 2020-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
@@ -46,7 +45,7 @@
 # adds only in its 2024 edition. Most shells support both. See:
 #  https://stackoverflow.com/q/18597697
 # Allows these non-POSIX features:
-#  shellcheck disable=SC2039,SC3040,SC3043
+#  shellcheck disable=SC2039,SC3040,SC3043 shell=sh
 BASE_DIR_WIP=/tmp
 BASE_KEEP_WIP=false
 BASE_LOG_CAP=$((10 * 1024 * 1024))
@@ -59,7 +58,7 @@ BASE_RC_CON_TO=13
 BASE_RC_DIE_NO=10
 BASE_RC_MAXVAL=127
 BASE_SHOULD_CON=false
-BASE_VERSION=0.9.20261208
+BASE_VERSION=0.9.20261214
 
 # Removes every file other than mp3, m4a, and flac under the current directory,
 # then removes empty directories. Asks for confirmation first, and declining is

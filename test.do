@@ -1,4 +1,3 @@
-# shellcheck shell=sh
 # vi: lbr noet sw=2 ts=2 tw=79 wrap
 # SPDX-FileCopyrightText: 2022-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
@@ -7,8 +6,8 @@
 # shell. Test output streams to the console through stderr, and the script
 # prints OK to stdout for the redo target.
 #
-# Variable appears unused, file not following and A && B || C:
-#  shellcheck disable=SC2034,SC1090,SC2015
+# File not following, A && B || C, and variable appears unused:
+#  shellcheck disable=SC1090,SC2015,SC2034 shell=sh
 redo-ifchange ./app/* ./lib/*
 BSH="$(
 	CDPATH='' cd -- "$(dirname -- "$0" 2>&1)" 2>&1 && pwd -P 2>&1
@@ -18,7 +17,7 @@ BSH="$(
 	exit $err
 }
 readonly \
-	BASE_APP_VERSION=0.9.20260720 \
+	BASE_APP_VERSION=0.9.20261214 \
 	BASE_MIN_VERSION=0.9.20231228 \
 	BSH
 . "$BSH"
