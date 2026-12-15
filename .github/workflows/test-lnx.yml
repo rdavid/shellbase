@@ -3,6 +3,7 @@
 #
 # Builds each supported container image on two Ubuntu runners and runs the
 # lint and test targets inside it. Alpine runs on Ubuntu 24.04 only.
+# A weekly run also catches package pins that the distributions outdate.
 ---
 name: test-lnx
 'on':
@@ -17,6 +18,8 @@ name: test-lnx
   push:
     branches: [master]
     paths: *paths
+  schedule:
+    - cron: '0 6 * * 1'
   workflow_dispatch:
 permissions:
   contents: read
@@ -49,8 +52,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - id: build
-        env:
+      - env:
           img: ${{ matrix.img }}
         run: |
           podman build \
@@ -58,12 +60,7 @@ jobs:
             --format docker \
             --tag "$img:latest" \
             .
-      - env:
-          img: ${{ matrix.img }}
-        run: |
-          podman run --rm "$img:latest" lint
-      - if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        env:
-          img: ${{ matrix.img }}
-        run: |
-          podman run --rm "$img:latest" test
+          podman run \
+            --rm \
+            "$img:latest" \
+            lint test
