@@ -3,11 +3,13 @@
 #
 # Configures the lychee link checker. Excludes URLs that shell variables
 # complete at run time, the file URL that a failure test expects to miss, and
-# Stack Exchange sites, which reject automated requests with 403.
+# Stack Exchange sites, which reject automated requests with 403. Accepts 429,
+# since a rate-limited response shows that the host is up, not a broken link.
+accept = ["100..=103", "200..=299", "429"]
 exclude = [
-	'/releases/download$',
-	'\$',
-	'^file:///definitely-not-here$',
-	'^https://stackoverflow\.com/',
-	'^https://unix\.stackexchange\.com/',
+  "/releases/download$",
+  '\$',
+  "^file:///definitely-not-here$",
+  '^https://stackoverflow\.com/',
+  '^https://unix\.stackexchange\.com/',
 ]
