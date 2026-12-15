@@ -15,7 +15,7 @@ RUN \
 	apk add --no-cache --update \
 		bash~=5.3 \
 		coreutils~=9.11 \
-		curl~=8.23 \
+		curl~=8.24 \
 		dash~=0.5 \
 		fish~=4.8 \
 		grep~=3.12 \
