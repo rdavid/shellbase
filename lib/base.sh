@@ -58,7 +58,7 @@ BASE_RC_CON_TO=13
 BASE_RC_DIE_NO=10
 BASE_RC_MAXVAL=127
 BASE_SHOULD_CON=false
-BASE_VERSION=0.9.20261214
+BASE_VERSION=0.9.20261217
 
 # Removes every file other than mp3, m4a, and flac under the current directory,
 # then removes empty directories. Asks for confirmation first, and declining is
@@ -1236,8 +1236,8 @@ var_exists() {
 }
 
 # Compares two versions and returns 0 if the first parameter is greater than
-# or equal to the second, or 1 otherwise. Logs a sort failure and returns 0.
-# Uses single-letter sort options for compatibility. See:
+# or equal to the second, or 1 otherwise. Logs a sort failure and returns
+# its code. Uses single-letter sort options for compatibility. See:
 #  https://unix.stackexchange.com/q/285924
 ver_ge() {
 	[ $# -eq 2 ] || {
@@ -1248,6 +1248,7 @@ ver_ge() {
 	local err=$?
 	[ $err -lt 2 ] && return $err
 	loge Sort failed with $err.
+	return $err
 }
 
 # Converts all video files in the current directory to MP3 files, then offers

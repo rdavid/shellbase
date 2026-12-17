@@ -1,0 +1,18 @@
+#!/bin/sh
+# vi: lbr noet sw=2 ts=2 tw=79 wrap
+# SPDX-FileCopyrightText: 2026 David Rabkin
+# SPDX-License-Identifier: 0BSD
+#
+# Verifies that ver_ge fails when sort fails. A shim mimics a sort that
+# rejects the version option. The first version is the greater one, so a
+# working sort would make ver_ge succeed.
+#
+# File not following:
+#  shellcheck disable=SC1090
+BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
+. "$BSH"
+mkdir "$BASE_WIP"/bin || exit 0
+printf '#!/bin/sh\nexit 2\n' >"$BASE_WIP"/bin/sort || exit 0
+chmod +x "$BASE_WIP"/bin/sort || exit 0
+PATH="$BASE_WIP/bin:$PATH"
+ver_ge 1.2.3 1.2.2 || die Sort failure is reported.
