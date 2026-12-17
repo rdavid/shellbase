@@ -1754,7 +1754,7 @@ for arg; do
 	-d | --dir-wip)
 		set +o nounset
 		[ -n "$1" ] || {
-			printf >&2 -- '--dir-wip requires a non-empty argument.'
+			printf >&2 -- '--dir-wip requires a non-empty argument.\n'
 			exit $BASE_RC_ARG_NO
 		}
 		set -o nounset
