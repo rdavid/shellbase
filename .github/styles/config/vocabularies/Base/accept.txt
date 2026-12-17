@@ -1,6 +1,11 @@
+BASE_
 bsd
+Containerfile
+goredo
 lnx
+logw
 Matveev
+prettytable
 Rabkin
 Sergey
 Shellbase
