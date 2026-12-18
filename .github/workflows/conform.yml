@@ -6,11 +6,13 @@
 # --base-branch flag needs the base ref present locally, which fetch-depth 0
 # guarantees. The checkout ref is pinned to the PR head SHA so HEAD is the
 # real last commit rather than GitHub's synthetic merge commit, whose
-# auto-generated message fails Conventional Commits. On a direct push to
-# master only the last commit is checked. GITHUB_EVENT_NAME and GITHUB_BASE_REF
-# are plain runner environment variables here, not template-expanded strings,
-# so the branching stays free of template injection. conform has no stable
-# release yet, so the pin below tracks a recent alpha.
+# auto-generated message fails Conventional Commits. On a push to master every
+# pushed commit is checked, from the previous tip to HEAD. A manual run, a new
+# branch, or a force push leaves no reachable previous tip, so only the last
+# commit is checked. GITHUB_EVENT_NAME, GITHUB_BASE_REF, and BEFORE are plain
+# runner environment variables here, not template-expanded strings, so the
+# branching stays free of template injection. conform has no stable release
+# yet, so the pin below tracks a recent alpha.
 ---
 name: conform
 'on':
@@ -33,7 +35,9 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - run: |
+      - env:
+          BEFORE: ${{ github.event.before }}
+        run: |
           srv=https://github.com/siderolabs/conform
           sum=a901c01b69abf349d250acfb5bb6846300f29e343b9a6f7baf7edb22f218b098
           ver=0.1.0-alpha.33
@@ -53,6 +57,9 @@ jobs:
           chmod +x conform
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             ./conform enforce --base-branch "origin/$GITHUB_BASE_REF"
+          elif [ -n "$BEFORE" ] &&
+            git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            ./conform enforce --revision-range "$BEFORE..HEAD"
           else
             ./conform enforce --commit-ref HEAD
           fi

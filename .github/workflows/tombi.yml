@@ -6,8 +6,12 @@
 name: tombi
 'on':
   pull_request:
+    paths: &paths
+      - '*.toml'
+      - .github/workflows/tombi.yml
   push:
     branches: [master]
+    paths: *paths
   workflow_dispatch:
 permissions:
   contents: read

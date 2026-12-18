@@ -2,13 +2,24 @@
 # SPDX-License-Identifier: 0BSD
 #
 # Checks the links in the scripts, workflows, and documentation with lychee.
-# A weekly run also catches links that break between commits.
+# Runs only when a checked file or the lychee configuration changes. A weekly
+# run also catches links that break between commits.
 ---
 name: lychee
 'on':
   pull_request:
+    paths: &paths
+      - '*.do'
+      - .github/**
+      - AGENTS.md
+      - app/**
+      - container/**
+      - lib/**
+      - lychee.toml
+      - README.adoc
   push:
     branches: [master]
+    paths: *paths
   schedule:
     - cron: '0 6 * * 1'
   workflow_dispatch:

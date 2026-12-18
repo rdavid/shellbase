@@ -1,24 +1,25 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# Builds README.adoc into the project's GitHub Pages site. The deploy job's
-# pages:write permission publishes the built site, and id-token:write
-# OIDC-authenticates the deployment.
+# Builds README.adoc into the project's GitHub Pages site. A pull request
+# only builds the site, so a broken build fails before the merge. The deploy
+# job's pages:write permission publishes the built site, and id-token:write
+# OIDC-authenticates the deployment. The concurrency group sits on the deploy
+# job, so a pull request build never displaces a queued deployment.
 ---
 name: pages
 'on':
-  push:
-    branches: [master]
-    paths:
-      - README.adoc
+  pull_request:
+    paths: &paths
       - .github/pages/**
       - .github/workflows/pages.yml
+      - README.adoc
+  push:
+    branches: [master]
+    paths: *paths
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: pages
-  cancel-in-progress: false
 defaults:
   run:
     shell: sh
@@ -50,7 +51,11 @@ jobs:
         with:
           path: _site
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write

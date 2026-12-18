@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: 0BSD
 #
 # Runs the lint and test targets on Apple silicon and Intel runners of two
-# macOS versions. GNU grep goes first on PATH, as app/update requires.
+# macOS versions. Homebrew skips its auto-update and cleanup to keep the
+# install short. The runners keep BSD grep, so app/update skips its check
+# here, and the update workflow checks the function links instead.
 ---
 name: test-mac
 'on':
@@ -27,6 +29,9 @@ jobs:
     name: Test on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
     strategy:
       fail-fast: false
       matrix:
@@ -40,10 +45,5 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          brew install \
-            rdavid/tap/goredo \
-            grep \
-            yash
-          gnubin="$(brew --prefix grep)/libexec/gnubin"
-          export PATH="$gnubin:$PATH"
+          brew install rdavid/tap/goredo
           redo -xx lint test
