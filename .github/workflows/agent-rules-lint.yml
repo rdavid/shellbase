@@ -30,10 +30,10 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          sum=ce6543714ea5557539c1dd192423c1894d903be772c3f752e607fa11a8696548
-          ver=0.2.0
+          SUM=ce6543714ea5557539c1dd192423c1894d903be772c3f752e607fa11a8696548
+          VER=0.2.0
           python3 -m venv "$RUNNER_TEMP/venv"
-          printf 'agent-rules-lint==%s --hash=sha256:%s\n' "$ver" "$sum" \
+          printf 'agent-rules-lint==%s --hash=sha256:%s\n' "$VER" "$SUM" \
             >"$RUNNER_TEMP/requirements.txt"
           "$RUNNER_TEMP/venv/bin/pip" install \
             --quiet \

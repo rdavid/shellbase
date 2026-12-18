@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      ver: 0.3.2
+      VER: 0.3.2
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -33,11 +33,11 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: ./checkmake
-          key: checkmake-${{ env.ver }}-${{ runner.os }}
+          key: checkmake-${{ env.VER }}-${{ runner.os }}
       - if: steps.cache.outputs.cache-hit != 'true'
         run: |
-          srv=https://github.com/mrtazz/checkmake/releases/download
-          sum=e2effb876913f3ee2caef0ba35f6202c5e8a3cd55a077d8d2b9ce2034257b6af
+          SRV=https://github.com/mrtazz/checkmake/releases/download
+          SUM=e2effb876913f3ee2caef0ba35f6202c5e8a3cd55a077d8d2b9ce2034257b6af
           curl \
             --fail \
             --location \
@@ -45,8 +45,8 @@ jobs:
             --retry 3 \
             --show-error \
             --silent \
-            "$srv/v$ver/checkmake-v$ver.linux.amd64"
-          printf '%s  %s\n' "$sum" ./checkmake |
+            "$SRV/v$VER/checkmake-v$VER.linux.amd64"
+          printf '%s  %s\n' "$SUM" ./checkmake |
             sha256sum \
               --check \
               --status

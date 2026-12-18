@@ -30,5 +30,6 @@ jobs:
         with:
           enable-cache: false
       - run: |
-          tombi lint --error-on-warnings \
+          tombi lint \
+            --error-on-warnings \
             ./*.toml

@@ -33,14 +33,13 @@ jobs:
         with:
           prepare: |
             pkg update
-            pkg install --yes \
+            pkg install \
+              --yes \
               bash \
               curl \
               goredo \
               p5-Digest-SHA
-            cd /usr/local/bin
-            goredo -symlinks
-            cd -
+            (cd /usr/local/bin && goredo -symlinks)
             ln -s /usr/local/bin/bash /bin/bash
           run: |
             redo -xx lint test

@@ -38,10 +38,10 @@ jobs:
       - env:
           BEFORE: ${{ github.event.before }}
         run: |
-          srv=https://github.com/siderolabs/conform
-          sum=a901c01b69abf349d250acfb5bb6846300f29e343b9a6f7baf7edb22f218b098
-          ver=0.1.0-alpha.33
-          url=$srv/releases/download/v$ver/conform-linux-amd64
+          SRV=https://github.com/siderolabs/conform
+          SUM=a901c01b69abf349d250acfb5bb6846300f29e343b9a6f7baf7edb22f218b098
+          VER=0.1.0-alpha.33
+          URL=$SRV/releases/download/v$VER/conform-linux-amd64
           curl \
             --fail \
             --location \
@@ -49,8 +49,8 @@ jobs:
             --retry 3 \
             --show-error \
             --silent \
-            "$url"
-          printf '%s  %s\n' "$sum" conform |
+            "$URL"
+          printf '%s  %s\n' "$SUM" conform |
             sha256sum \
               --check \
               --status

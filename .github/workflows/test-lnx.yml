@@ -53,14 +53,14 @@ jobs:
         with:
           persist-credentials: false
       - env:
-          img: ${{ matrix.img }}
+          IMG: ${{ matrix.img }}
         run: |
           podman build \
-            --file "./container/$img/Containerfile" \
+            --file "./container/$IMG/Containerfile" \
             --format docker \
-            --tag "$img:latest" \
+            --tag "$IMG:latest" \
             .
           podman run \
             --rm \
-            "$img:latest" \
+            "$IMG:latest" \
             lint test

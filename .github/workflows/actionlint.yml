@@ -1,9 +1,10 @@
 # SPDX-FileCopyrightText: 2025-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# The release tarball is fetched and verified directly, rather than piping
-# the project's own download-actionlint.bash into bash, because that script
-# does not verify a checksum against the downloaded binary.
+# Lints the workflows with actionlint. The release tarball is fetched and
+# verified directly, rather than piping the project's own
+# download-actionlint.bash into bash, because that script does not verify a
+# checksum against the downloaded binary.
 ---
 name: actionlint
 'on':
@@ -24,7 +25,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      ver: 1.7.12
+      VER: 1.7.12
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -33,26 +34,26 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: ./actionlint
-          key: actionlint-${{ env.ver }}-${{ runner.os }}
+          key: actionlint-${{ env.VER }}-${{ runner.os }}
       - if: steps.cache.outputs.cache-hit != 'true'
         run: |
-          srv=https://github.com/rhysd/actionlint/releases/download
-          sum=8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
-          tgz=actionlint_${ver}_linux_amd64.tar.gz
+          SRV=https://github.com/rhysd/actionlint/releases/download
+          SUM=8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+          TGZ=actionlint_${VER}_linux_amd64.tar.gz
           curl \
             --fail \
             --location \
-            --output "$tgz" \
+            --output "$TGZ" \
             --retry 3 \
             --show-error \
             --silent \
-            "$srv/v$ver/$tgz"
-          printf '%s  %s\n' "$sum" "$tgz" |
+            "$SRV/v$VER/$TGZ"
+          printf '%s  %s\n' "$SUM" "$TGZ" |
             sha256sum \
               --check \
               --status
           tar \
             --extract \
-            --file "$tgz" \
+            --file "$TGZ" \
             actionlint
       - run: ./actionlint
