@@ -37,7 +37,7 @@ jobs:
             --no-install-recommends \
             --yes \
             asciidoctor
-      - uses: vale-cli/vale-action@v3.0.0
+      - uses: vale-cli/vale-action@v3.0.1
         with:
           fail_on_error: true
           reporter: >-
