@@ -4,7 +4,7 @@
 # Builds a Red Hat UBI 8 minimal image with the tools the lint and test
 # targets use.
 FROM ghcr.io/rdavid/goredoer:0.9.20261212 as goredoer
-FROM registry.access.redhat.com/ubi8/ubi-minimal:1797830118
+FROM registry.access.redhat.com/ubi8/ubi-minimal:1797892446
 LABEL maintainer=David\ Rabkin\ <david@rabkin.co.il>
 ENV \
 	TZ=Asia/Jerusalem \
