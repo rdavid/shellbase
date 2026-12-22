@@ -58,7 +58,7 @@ BASE_RC_CON_TO=13
 BASE_RC_DIE_NO=10
 BASE_RC_MAXVAL=127
 BASE_SHOULD_CON=false
-BASE_VERSION=0.9.20261217
+BASE_VERSION=0.9.20261222
 
 # Removes every file other than mp3, m4a, and flac under the current directory,
 # then removes empty directories. Asks for confirmation first, and declining is
@@ -1732,13 +1732,11 @@ base_write_to_file() {
 	printf %s\\n "$*" >>"$BASE_LOG"
 }
 
-# Entry point. Prints the banner and returns immediately in interactive mode.
-# Enables pipefail only when the shell supports it. POSIX adds the option only
-# in its 2024 edition:
-#  https://www.austingroupbugs.net/view.php?id=789
-# Loops through command-line arguments of the script. Handles only arguments
-# with set-and-go logic and keeps the rest for the client. skp drops the value
-# of --dir-wip. --quiet and --trace offset each other, and a positive balance
+# Entry point. Prints the banner and returns at once in interactive mode.
+# Otherwise turns on errexit, nounset, and pipefail where the shell supports
+# it. Then loops through the script's arguments, handles only those with
+# set-and-go logic, and keeps the rest for the client. skp drops the value of
+# --dir-wip. --quiet and --trace offset each other, and a positive balance
 # turns quiet mode on.
 base_is_interactive && {
 	base_display_banner || :
