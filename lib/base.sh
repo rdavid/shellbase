@@ -58,7 +58,7 @@ BASE_RC_CON_TO=13
 BASE_RC_DIE_NO=10
 BASE_RC_MAXVAL=127
 BASE_SHOULD_CON=false
-BASE_VERSION=0.9.20261222
+BASE_VERSION=0.9.20261227
 
 # Removes every file other than mp3, m4a, and flac under the current directory,
 # then removes empty directories. Asks for confirmation first, and declining is
@@ -1326,16 +1326,15 @@ Total $cnt file$end"
 }
 
 # Downloads a video from YouTube or another host supported by yt-dlp. Passes
-# all parameters to yt-dlp, then runs renamr on the result if it is installed.
+# all parameters to yt-dlp.
 ytda() {
 	cmd_run yt-dlp \
 		--add-metadata \
 		--cookies-from-browser chrome \
-		--format bestaudio+bestvideo/best \
+		--format bestvideo+bestaudio/best \
 		--merge-output-format mp4 \
 		--output "%(uploader)s-%(upload_date)s-%(title)s.%(ext)s" \
-		"$@" || return
-	cmd_runif renamr --act
+		"$@"
 }
 
 # Logs the program name, process ID, user name, and lifespan before exit.
