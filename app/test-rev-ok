@@ -9,6 +9,6 @@
 #  shellcheck disable=SC1090
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
-str="$(printf 'abc\nfunc() {\n' | rev)" || die "$str"
-[ "$str" = "$(printf 'cba\n{ )(cnuf\n')" ] || die rev returns "$str".
+STR="$(printf 'abc\nfunc() {\n' | rev)" || die "$STR"
+[ "$STR" = "$(printf 'cba\n{ )(cnuf\n')" ] || die rev returns "$STR".
 log rev reverses every line.

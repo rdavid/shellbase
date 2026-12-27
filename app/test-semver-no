@@ -10,6 +10,6 @@
 #  shellcheck disable=SC1090
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
-ver="$(semver 'I am 1.2')"
-log SemVer: "$ver".
-! inside "$ver" 0.0.0+nil
+VER="$(semver 'I am 1.2')"
+log SemVer: "$VER".
+! inside "$VER" 0.0.0+nil

@@ -19,8 +19,8 @@ cat >"$BASE_WIP"/bin/grep <<-EOM || die
 	exit 2
 EOM
 chmod +x "$BASE_WIP"/bin/grep || die
-ret=0
-out="$(PATH="$BASE_WIP/bin:$PATH" "${BSH%/*}"/../app/update 2>&1)" || ret=$?
-[ "$ret" -eq 0 ] || die Expected update to exit 0, got "$ret": "$out".
-[ -z "$out" ] || die Expected no output: "$out".
+RET=0
+OUT="$(PATH="$BASE_WIP/bin:$PATH" "${BSH%/*}"/../app/update 2>&1)" || RET=$?
+[ "$RET" -eq 0 ] || die Expected update to exit 0, got "$RET": "$OUT".
+[ -z "$OUT" ] || die Expected no output: "$OUT".
 log Update skipped BSD grep quietly.

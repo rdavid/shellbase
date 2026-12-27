@@ -28,13 +28,13 @@ cat >"$BASE_WIP"/bin/id <<-EOM || die
 	exit 1
 EOM
 chmod +x "$BASE_WIP"/bin/id || die
-ret=0
-out="$(PATH="$BASE_WIP/bin:$PATH" sh -c \
+RET=0
+OUT="$(PATH="$BASE_WIP/bin:$PATH" sh -c \
 	'. "$1" && : >"$2" && beuser root' /n0t/ex1sted "$BSH" "$FLG" 2>&1)" ||
-	ret=$?
-[ "$ret" -ne 0 ] || die Expected beuser to fail.
-msg="$(printf %s\\n "$out" | grep --count 'n0_wh0')" || :
-[ "$msg" -eq 1 ] || die Expected the id error once: "$out".
-msg="$(printf %s\\n "$out" | grep --count 'You are')" || :
-[ "$msg" -eq 0 ] || die Expected no message with an empty name: "$out".
+	RET=$?
+[ "$RET" -ne 0 ] || die Expected beuser to fail.
+MSG="$(printf %s\\n "$OUT" | grep --count 'n0_wh0')" || :
+[ "$MSG" -eq 1 ] || die Expected the id error once: "$OUT".
+MSG="$(printf %s\\n "$OUT" | grep --count 'You are')" || :
+[ "$MSG" -eq 0 ] || die Expected no message with an empty name: "$OUT".
 log The id error was reported once.

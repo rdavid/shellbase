@@ -12,9 +12,9 @@
 #  shellcheck disable=SC1090
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
-fle="$BASE_WIP/shellbase-injected-$$"
-pay="PATH}\$(touch $fle)#"
-ret=0
-var_exists "$pay" || ret=$?
-file_exists -q "$fle" && exit 0
-exit "$ret"
+FLE="$BASE_WIP/shellbase-injected-$$"
+PAY="PATH}\$(touch $FLE)#"
+RET=0
+var_exists "$PAY" || RET=$?
+file_exists -q "$FLE" && exit 0
+exit "$RET"

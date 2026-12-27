@@ -10,19 +10,19 @@
 #  shellcheck disable=SC1090
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
-inp='Hello, world.'
-out="$(ellipsize "$inp" 13)"
-printf %s=%s\\n "$inp" "$out"
-[ "$inp" = "$out" ]
-out="$(ellipsize "$inp" 12)"
-printf %s\\n "$out"
-[ "$out" = 'Hello...rld.' ]
-out="$(ellipsize "$inp" 4)"
-printf %s\\n "$out"
-[ "$out" = 'H...' ]
-out="$(ellipsize "$inp" 3)"
-printf %s\\n "$out"
-[ "$out" = '...' ]
-out="$(ellipsize "$inp" 2)"
-printf %s\\n "$out"
-[ "$out" = '...' ]
+INP='Hello, world.'
+OUT="$(ellipsize "$INP" 13)"
+printf %s=%s\\n "$INP" "$OUT"
+[ "$INP" = "$OUT" ]
+OUT="$(ellipsize "$INP" 12)"
+printf %s\\n "$OUT"
+[ "$OUT" = 'Hello...rld.' ]
+OUT="$(ellipsize "$INP" 4)"
+printf %s\\n "$OUT"
+[ "$OUT" = 'H...' ]
+OUT="$(ellipsize "$INP" 3)"
+printf %s\\n "$OUT"
+[ "$OUT" = '...' ]
+OUT="$(ellipsize "$INP" 2)"
+printf %s\\n "$OUT"
+[ "$OUT" = '...' ]

@@ -10,13 +10,13 @@
 #  shellcheck disable=SC1090
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
-dir="$BASE_WIP"/low
-mkdir "$dir" || die 1
-cd "$dir" || die 2
+DIR="$BASE_WIP"/low
+mkdir "$DIR" || die 1
+cd "$DIR" || die 2
 mkdir -p .Hidden Dir/Sub || die 3
 touch .Hidden/Stay Dir/Keep Dir/Sub/File.TXT || die 4
 tolower
-exp="$(printf %s\\n ./.Hidden/Stay ./dir/keep ./dir/sub/file.txt)"
-out="$(find . -type f | LC_ALL=C sort)"
-[ "$out" = "$exp" ] || die Unexpected names: "$out".
+EXP="$(printf %s\\n ./.Hidden/Stay ./dir/keep ./dir/sub/file.txt)"
+OUT="$(find . -type f | LC_ALL=C sort)"
+[ "$OUT" = "$EXP" ] || die Unexpected names: "$OUT".
 log Nested names became lowercase.

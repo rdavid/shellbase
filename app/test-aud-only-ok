@@ -11,9 +11,9 @@
 set -- -q -y
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
-dir="$BASE_WIP"/aud
-mkdir "$dir" || die 1
-cd "$dir" || die 2
+DIR="$BASE_WIP"/aud
+mkdir "$DIR" || die 1
+cd "$DIR" || die 2
 touch keep.mp3 keep.FLAC keep.M4a song.Flac drop.txt drop.jpg || die 3
 aud_only || die 4
 [ -f keep.mp3 ] || die 5

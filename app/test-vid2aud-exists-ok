@@ -14,14 +14,14 @@ cmd_exists -q ffmpeg || {
 	log Skipped, ffmpeg is not installed.
 	exit 0
 }
-dir="$BASE_WIP"/vid
-mkdir "$dir" || die 1
-cd "$dir" || die 2
+DIR="$BASE_WIP"/vid
+mkdir "$DIR" || die 1
+cd "$DIR" || die 2
 touch song.avi song.mp3 || die 3
-ret=0
-out="$(vid2aud 2>&1)" || ret=$?
-[ "$ret" -ne 0 ] || die Expected vid2aud to fail.
-msg="$(printf %s\\n "$out" | grep --count 'exists')" || :
-[ "$msg" -eq 1 ] || die Expected one message: "$out".
-case "$out" in *'already exists'*) ;; *) die Missing error: "$out". ;; esac
+RET=0
+OUT="$(vid2aud 2>&1)" || RET=$?
+[ "$RET" -ne 0 ] || die Expected vid2aud to fail.
+MSG="$(printf %s\\n "$OUT" | grep --count 'exists')" || :
+[ "$MSG" -eq 1 ] || die Expected one message: "$OUT".
+case "$OUT" in *'already exists'*) ;; *) die Missing error: "$OUT". ;; esac
 log Existing file was reported once.

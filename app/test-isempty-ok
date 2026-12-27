@@ -10,8 +10,8 @@
 #  shellcheck disable=SC1090
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
-dir="$BASE_WIP/empty-dir"
-mkdir "$dir"
+DIR="$BASE_WIP/empty-dir"
+mkdir "$DIR"
 isempty /tmp || log /tmp is not empty.
-isempty "$dir" && log "$dir" is empty.
-rmdir "$dir"
+isempty "$DIR" && log "$DIR" is empty.
+rmdir "$DIR"

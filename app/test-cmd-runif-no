@@ -15,10 +15,10 @@
 #  shellcheck disable=SC1090
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
-ret=0
-cmd_runif -q false || ret=$?
-[ "$ret" -eq 1 ] || exit 0
-ret=0
-cmd_runif -q sh -c "exit $BASE_RC_CMD_NF" || ret=$?
-[ "$ret" -eq "$BASE_RC_CMD_NF" ] || exit 0
+RET=0
+cmd_runif -q false || RET=$?
+[ "$RET" -eq 1 ] || exit 0
+RET=0
+cmd_runif -q sh -c "exit $BASE_RC_CMD_NF" || RET=$?
+[ "$RET" -eq "$BASE_RC_CMD_NF" ] || exit 0
 cmd_runif -q

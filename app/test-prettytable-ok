@@ -10,7 +10,7 @@
 #  shellcheck disable=SC1090
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
-cc1=$(
+CC1=$(
 	cat <<-EOM
 		+-----------+----------+----------+
 		|ID         |NAME      |TITLE     |
@@ -20,7 +20,7 @@ cc1=$(
 		+-----------+----------+----------+
 	EOM
 )
-out="$(
+OUT="$(
 	{
 		printf 'ID\tNAME\tTITLE\n'
 		printf '123456789\tJohn Foo\tDirector\n'
@@ -28,12 +28,12 @@ out="$(
 	} |
 		prettytable
 )"
-[ "$cc1" = "$out" ] || {
-	loge "\n$cc1\n" != "\n$out\n"
+[ "$CC1" = "$OUT" ] || {
+	loge "\n$CC1\n" != "\n$OUT\n"
 	exit 1
 }
 log cc1 passed.
-cc2=$(
+CC2=$(
 	cat <<-EOM
 		+-----------+-----------+-----------+--------------------+
 		|ID         |NAME       |TITLE      |EMAIL               |
@@ -79,7 +79,7 @@ cc2=$(
 		+-----------+-----------+-----------+--------------------+
 	EOM
 )
-out="$(
+OUT="$(
 	{
 		printf 'ID\tNAME\tTITLE\tEMAIL\n'
 		printf '123456789\tJohn Foo\tDirector\tjohnfoo@gmail.com\n'
@@ -123,8 +123,8 @@ out="$(
 	} |
 		prettytable
 )"
-[ "$cc2" = "$out" ] || {
-	printf >&2 "%s\n!=\n%s\n" "$cc2" "$out"
+[ "$CC2" = "$OUT" ] || {
+	printf >&2 "%s\n!=\n%s\n" "$CC2" "$OUT"
 	exit 1
 }
 log cc2 passed.

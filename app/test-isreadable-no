@@ -11,11 +11,11 @@
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
 isroot && die Skip run as root.
-fle1="$BASE_WIP/1"
-fle2="$BASE_WIP/2"
-touch "$fle1" "$fle2"
-chmod a-r "$fle1"
-ret=0
-isreadable "$fle1" "$fle2" /tmp || ret=$?
-rm "$fle1" "$fle2"
-exit "$ret"
+FLE1="$BASE_WIP/1"
+FLE2="$BASE_WIP/2"
+touch "$FLE1" "$FLE2"
+chmod a-r "$FLE1"
+RET=0
+isreadable "$FLE1" "$FLE2" /tmp || RET=$?
+rm "$FLE1" "$FLE2"
+exit "$RET"

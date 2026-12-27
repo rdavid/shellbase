@@ -9,12 +9,12 @@
 #  shellcheck disable=SC1090
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
-i=0
-while [ "$i" -ne 10 ]; do
-	case "$((i % 3))" in
-	0) log "$i" ;;
-	1) logw "$i" ;;
-	2) loge "$i" ;;
+CNT=0
+while [ "$CNT" -ne 10 ]; do
+	case "$((CNT % 3))" in
+	0) log "$CNT" ;;
+	1) logw "$CNT" ;;
+	2) loge "$CNT" ;;
 	esac
-	i="$((i + 1))"
+	CNT="$((CNT + 1))"
 done

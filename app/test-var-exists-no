@@ -17,15 +17,15 @@
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
 var_exists -q && exit 0
-ret=0
-var_exists -q UNDEFINED_VAR1ABLE || ret=$?
-[ "$ret" -eq "$BASE_RC_ARG_NE" ] || exit 0
-ret=0
-var_exists -q 1nvalid UNDEFINED_VAR1ABLE || ret=$?
-[ "$ret" -eq $((BASE_RC_ARG_NE + 1)) ] || exit 0
-ret=0
-var_exists -q 1nvalid HOME UNDEFINED_VAR1ABLE USER || ret=$?
-[ "$ret" -eq $((BASE_RC_ARG_NE + 1)) ] || exit 0
+RET=0
+var_exists -q UNDEFINED_VAR1ABLE || RET=$?
+[ "$RET" -eq "$BASE_RC_ARG_NE" ] || exit 0
+RET=0
+var_exists -q 1nvalid UNDEFINED_VAR1ABLE || RET=$?
+[ "$RET" -eq $((BASE_RC_ARG_NE + 1)) ] || exit 0
+RET=0
+var_exists -q 1nvalid HOME UNDEFINED_VAR1ABLE USER || RET=$?
+[ "$RET" -eq $((BASE_RC_ARG_NE + 1)) ] || exit 0
 var_exists \
 	-q \
 	HOME \

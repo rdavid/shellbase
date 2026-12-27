@@ -13,14 +13,14 @@ BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 chrono_sta foo
 chrono_sta bar
 chrono_sta foobar
-dur="$(chrono_get foo)" || die
-log Foo get in "$dur".
-dur="$(chrono_get foo)" || die
-log Foo get in "$dur".
-dur="$(chrono_sto foo)" || die
-log Foo sto in "$dur".
+DUR="$(chrono_get foo)" || die
+log Foo get in "$DUR".
+DUR="$(chrono_get foo)" || die
+log Foo get in "$DUR".
+DUR="$(chrono_sto foo)" || die
+log Foo sto in "$DUR".
 chrono_sta foobar
-dur="$(chrono_sto bar)" || die
-log Bar sto in "$dur".
-dur="$(chrono_sto foobar)" || die
-log Foobar sto in "$dur".
+DUR="$(chrono_sto bar)" || die
+log Bar sto in "$DUR".
+DUR="$(chrono_sto foobar)" || die
+log Foobar sto in "$DUR".

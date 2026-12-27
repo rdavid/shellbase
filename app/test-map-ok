@@ -12,10 +12,10 @@ BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
 map_put a key1 val1
 map_put a key2 val2
-val1="$(map_get a key1)" || die
-val2="$(map_get a key2)" || die
-[ "$val1" = val1 ] || die val1.
-[ "$val2" = val2 ] || die val2.
+VAL1="$(map_get a key1)" || die
+VAL2="$(map_get a key2)" || die
+[ "$VAL1" = val1 ] || die val1.
+[ "$VAL2" = val2 ] || die val2.
 map_del a key1
 map_del a key2
-log a[key1]="$val1", a[key2]="$val2".
+log a[key1]="$VAL1", a[key2]="$VAL2".

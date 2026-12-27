@@ -11,8 +11,8 @@
 #  shellcheck disable=SC1090
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
-out="$(retry -n 5 c0mmand_n0t_f0und 2>&1)" && exit 0
-inside "$out" 'Retry 1/5.' || exit 0
-inside "$out" 'Retry 2/5.' && exit 0
-inside "$out" 'Sleeping' && exit 0
+OUT="$(retry -n 5 c0mmand_n0t_f0und 2>&1)" && exit 0
+inside "$OUT" 'Retry 1/5.' || exit 0
+inside "$OUT" 'Retry 2/5.' && exit 0
+inside "$OUT" 'Sleeping' && exit 0
 retry -n 5 c0mmand_n0t_f0und

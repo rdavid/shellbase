@@ -10,10 +10,10 @@
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
 map_put a key1 val1
-ret=0
-out="$(map_get a key2 2>&1)" || ret=$?
-[ "$ret" -ne 0 ] || die Expected map_get to fail.
-[ "$(printf %s\\n "$out" | wc -l)" -eq 1 ] || die Expected one line: "$out".
-case "$out" in *'is not readable'*) ;; *) die Missing error: "$out". ;; esac
+RET=0
+OUT="$(map_get a key2 2>&1)" || RET=$?
+[ "$RET" -ne 0 ] || die Expected map_get to fail.
+[ "$(printf %s\\n "$OUT" | wc -l)" -eq 1 ] || die Expected one line: "$OUT".
+case "$OUT" in *'is not readable'*) ;; *) die Missing error: "$OUT". ;; esac
 map_del a key1
 log Missing key was reported once.

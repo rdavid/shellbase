@@ -15,15 +15,15 @@ grep --help >/dev/null 2>&1 || {
 	logw test-semver-ok: Skipped, GNU grep is required.
 	cya
 }
-ver="$(semver 'I am 1.2.3')" || die
-log "$ver"
-inside "$ver" 0.0.0+nil && die
-ver="$(semver 'I am 1.2.3+meta')" || die
-log "$ver"
-inside "$ver" 0.0.0+nil && die
-ver="$(semver 'I am 1.2.3-4+alpha')" || die
-log "$ver"
-inside "$ver" 0.0.0+nil && die
-ver="$(semver 'I am 1.2.3-4+beta')" || die
-log "$ver"
-inside "$ver" 0.0.0+nil || :
+VER="$(semver 'I am 1.2.3')" || die
+log "$VER"
+inside "$VER" 0.0.0+nil && die
+VER="$(semver 'I am 1.2.3+meta')" || die
+log "$VER"
+inside "$VER" 0.0.0+nil && die
+VER="$(semver 'I am 1.2.3-4+alpha')" || die
+log "$VER"
+inside "$VER" 0.0.0+nil && die
+VER="$(semver 'I am 1.2.3-4+beta')" || die
+log "$VER"
+inside "$VER" 0.0.0+nil || :

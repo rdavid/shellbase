@@ -12,6 +12,6 @@
 readonly BASE_MIN_VERSION=0.9.20230311
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
-for v in 1.2.3 1.2.3-alpha 1.2.4; do
-	ver_ge "$v" 1.2.3 || die "$v"
+for VER in 1.2.3 1.2.3-alpha 1.2.4; do
+	ver_ge "$VER" 1.2.3 || die "$VER"
 done

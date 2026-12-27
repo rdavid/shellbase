@@ -11,9 +11,9 @@
 #  shellcheck disable=SC1090
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
-dir="$BASE_WIP"/low
-mkdir "$dir" || die 1
-cd "$dir" || die 2
+DIR="$BASE_WIP"/low
+mkdir "$DIR" || die 1
+cd "$DIR" || die 2
 printf upper >File || die 3
 printf lower >file || die 4
 if [ "$(cat File)" != upper ] || [ "$(cat file)" != lower ]; then
@@ -22,10 +22,10 @@ if [ "$(cat File)" != upper ] || [ "$(cat file)" != lower ]; then
 fi
 mkdir Dir dir || die 5
 touch Dir/keep || die 6
-out="$(tolower 2>&1)"
-[ "$(cat File)" = upper ] || die File changed: "$out".
-[ "$(cat file)" = lower ] || die File was overwritten: "$out".
-[ -e Dir/keep ] || die Directory moved: "$out".
-[ ! -e dir/Dir ] || die Directory nested: "$out".
-case "$out" in *'Target exists'*) ;; *) die Missing error: "$out". ;; esac
+OUT="$(tolower 2>&1)"
+[ "$(cat File)" = upper ] || die File changed: "$OUT".
+[ "$(cat file)" = lower ] || die File was overwritten: "$OUT".
+[ -e Dir/keep ] || die Directory moved: "$OUT".
+[ ! -e dir/Dir ] || die Directory nested: "$OUT".
+case "$OUT" in *'Target exists'*) ;; *) die Missing error: "$OUT". ;; esac
 log Existing targets were kept.

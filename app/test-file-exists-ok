@@ -14,6 +14,6 @@ file_exists /tmp && log /tmp exists.
 file_exists /tmp1 || log /tmp1 does not exist.
 file_exists /tmp/* && log /tmp/\* exists.
 file_exists /tmp1/* || log /tmp1/\* does not exist.
-fle="$BASE_WIP/-dash-file"
-touch "$fle" || die "$fle"
-file_exists "$fle" && log "$fle" exists.
+FLE="$BASE_WIP/-dash-file"
+touch "$FLE" || die "$FLE"
+file_exists "$FLE" && log "$FLE" exists.

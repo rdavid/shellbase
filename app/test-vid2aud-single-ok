@@ -12,17 +12,17 @@
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 set -- --yes
 . "$BSH"
-bin="$BASE_WIP"/bin
-dir="$BASE_WIP"/vid
-mkdir "$bin" "$dir" || die 1
-cat <<'EOM' >"$bin"/ffmpeg || die 2
+BIN="$BASE_WIP"/bin
+DIR="$BASE_WIP"/vid
+mkdir "$BIN" "$DIR" || die 1
+cat <<'EOM' >"$BIN"/ffmpeg || die 2
 #!/bin/sh
 for arg; do :; done
 : >"$arg"
 EOM
-chmod +x "$bin"/ffmpeg || die 3
-PATH="$bin:$PATH"
-cd "$dir" || die 4
+chmod +x "$BIN"/ffmpeg || die 3
+PATH="$BIN:$PATH"
+cd "$DIR" || die 4
 touch song.avi || die 5
 vid2aud || die Expected vid2aud to succeed.
 [ -e song.mp3 ] || die Expected song.mp3 to exist.

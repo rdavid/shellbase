@@ -10,8 +10,8 @@
 #  shellcheck disable=SC1090
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
-fle1="$BASE_WIP/1"
-fle2="$BASE_WIP/2"
-touch "$fle1" "$fle2"
-iswritable "$fle1" "$fle2" "$BASE_WIP/3"
-rm "$fle1" "$fle2"
+FLE1="$BASE_WIP/1"
+FLE2="$BASE_WIP/2"
+touch "$FLE1" "$FLE2"
+iswritable "$FLE1" "$FLE2" "$BASE_WIP/3"
+rm "$FLE1" "$FLE2"

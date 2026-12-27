@@ -10,19 +10,19 @@
 #  shellcheck disable=SC1090
 BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
 . "$BSH"
-fle="$BASE_WIP"/retry
-out="$(
+FLE="$BASE_WIP"/retry
+OUT="$(
 	retry sh -c "
 		cnt=0
 		[ -f \"\$1\" ] && cnt=\"\$(cat \"\$1\")\"
 		cnt=\"\$((cnt + 1))\"
 		printf %s \"\$cnt\" >\"\$1\"
 		[ \"\$cnt\" -ge 3 ]
-	" sh "$fle" 2>&1
-)" || die "$out"
-inside "$out" 'Retry 1/5.' || die "$out"
-inside "$out" 'sh failed, err=1.' || die "$out"
-inside "$out" 'Retry 3/5.' || die "$out"
-[ "$(cat "$fle")" -eq 3 ] || die "$(cat "$fle")"
-out="$(retry -n 2 : 2>&1)" || die "$out"
-inside "$out" 'Retry 1/2.' || die "$out"
+	" sh "$FLE" 2>&1
+)" || die "$OUT"
+inside "$OUT" 'Retry 1/5.' || die "$OUT"
+inside "$OUT" 'sh failed, err=1.' || die "$OUT"
+inside "$OUT" 'Retry 3/5.' || die "$OUT"
+[ "$(cat "$FLE")" -eq 3 ] || die "$(cat "$FLE")"
+OUT="$(retry -n 2 : 2>&1)" || die "$OUT"
+inside "$OUT" 'Retry 1/2.' || die "$OUT"
