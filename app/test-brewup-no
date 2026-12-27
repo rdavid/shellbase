@@ -1,0 +1,28 @@
+#!/bin/sh
+# vi: lbr noet sw=2 ts=2 tw=79 wrap
+# SPDX-FileCopyrightText: 2026 David Rabkin
+# SPDX-License-Identifier: 0BSD
+#
+# Verifies that brewup runs every step after a failure and returns the exit
+# code of the first failed step.
+#
+# File not following and brew invoked through brewup:
+#  shellcheck disable=SC1090,SC2317,SC2329
+BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
+. "$BSH"
+LOG="$BASE_WIP"/brewup
+
+# Stands in for brew, records each step, and fails update and cleanup.
+brew() {
+	printf %s\\n "$1" >>"$LOG"
+	case $1 in
+	update) return 3 ;;
+	cleanup) return 5 ;;
+	esac
+}
+
+brewup
+ERR=$?
+[ "$(wc -l <"$LOG")" -eq 5 ] || exit 0
+[ "$ERR" -eq 3 ] || exit 0
+exit "$ERR"

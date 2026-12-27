@@ -9,7 +9,7 @@
 # The framework defines global variables and functions. Functions without the
 # base_ prefix are public, and clients may call them. The public functions
 # are, in alphabetical order:
-# aud_only, beroot, beuser, cheat, chrono_get, chrono_sta, chrono_sto,
+# aud_only, beroot, beuser, brewup, cheat, chrono_get, chrono_sta, chrono_sto,
 # cmd_exists, cmd_run, cmd_runif, cya, die, dng2jpg, echo, ellipsize,
 # file_exists, gitfix, gitlog, handle_pipefails, heic2jpg, inside, isempty,
 # isfunc, isnumber, isreadable, isroot, issolid, iswritable, log, loge, logw,
@@ -122,6 +122,22 @@ beuser() {
 		die "You are $who ($cur), be $usr ($ask)."
 	}
 	log "You are $usr ($cur)."
+}
+
+# Updates Homebrew, upgrades formulae and casks, self-updating ones included,
+# removes orphaned dependencies, clears the whole cache, and runs brew doctor.
+# Runs every step even if an earlier one fails. Returns the exit code of the
+# first failed step, doctor warnings excluded, or 0. Fails with BASE_RC_CMD_NF
+# when brew is missing.
+brewup() {
+	cmd_exists brew || return $BASE_RC_CMD_NF
+	local err
+	cmd_run brew update || err=${err:-$?}
+	cmd_run brew upgrade --greedy || err=${err:-$?}
+	cmd_run brew autoremove || err=${err:-$?}
+	cmd_run brew cleanup --prune=all || err=${err:-$?}
+	cmd_run brew doctor || :
+	return "${err:-0}"
 }
 
 # Prints a cheat sheet from cht.sh. The optional parameter is the topic. Fails

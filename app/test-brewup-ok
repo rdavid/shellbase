@@ -1,0 +1,19 @@
+#!/bin/sh
+# vi: lbr noet sw=2 ts=2 tw=79 wrap
+# SPDX-FileCopyrightText: 2026 David Rabkin
+# SPDX-License-Identifier: 0BSD
+#
+# Verifies that brewup succeeds when every brew step passes and ignores a
+# failing brew doctor.
+#
+# File not following and brew invoked through brewup:
+#  shellcheck disable=SC1090,SC2317,SC2329
+BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
+. "$BSH"
+
+# Stands in for brew and fails only for doctor.
+brew() {
+	[ "$1" != doctor ]
+}
+
+brewup
