@@ -4,6 +4,7 @@ clean
 lint
 .github/styles/.vale-config
 .github/styles/alex
+.github/styles/config/vocabularies/alex
 .github/styles/Google
 .github/styles/Joblint
 .github/styles/proselint
