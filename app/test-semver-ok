@@ -4,8 +4,8 @@
 # SPDX-License-Identifier: 0BSD
 #
 # Verifies that semver extracts a valid version, with optional build
-# metadata and pre-release info, from surrounding text. Skips if GNU grep is
-# unavailable.
+# metadata and pre-release info, from surrounding text, including after a
+# prefix such as v. Skips if GNU grep is unavailable.
 #
 # File not following:
 #  shellcheck disable=SC1090
@@ -27,3 +27,8 @@ inside "$VER" 0.0.0+nil && die
 VER="$(semver 'I am 1.2.3-4+beta')" || die
 log "$VER"
 inside "$VER" 0.0.0+nil || :
+for INP in v1.2.3 app-1.2.3 foo.1.2.3; do
+	VER="$(semver "$INP")" || die
+	log "$INP" "$VER"
+	[ "$VER" = 1.2.3 ] || die Expected 1.2.3 from "$INP", got "$VER".
+done

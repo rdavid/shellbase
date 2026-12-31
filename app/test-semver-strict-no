@@ -1,0 +1,16 @@
+#!/bin/sh
+# vi: lbr noet sw=2 ts=2 tw=79 wrap
+# SPDX-FileCopyrightText: 2026 David Rabkin
+# SPDX-License-Identifier: 0BSD
+#
+# Verifies that semver rejects versions with leading zeros or more than three
+# numeric parts instead of truncating them.
+#
+# File not following:
+#  shellcheck disable=SC1090
+BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
+. "$BSH"
+semver 01.2.3 && exit 0
+semver 00.0.1 && exit 0
+semver 1.02.3 && exit 0
+semver 1.2.3.4

@@ -986,7 +986,9 @@ rev() {
 }
 
 # Prints the semantic version that ends a string. Prints 0.0.0+nil and returns
-# grep's code when there is none. See:
+# grep's code when there is none. A version may follow any prefix, such as v,
+# but not a digit or a digit and a dot, which rejects leading zeros and more
+# than three numeric parts. See:
 #  https://semver.org
 #  1.2.3
 #  1.2.3+meta
@@ -1012,7 +1014,7 @@ semver() {
 	ver="$(
 		printf %s "$1" |
 			grep --only-matching --perl-regexp \
-				'(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$' 2>&1
+				'(?<!\d)(?<!\d\.)(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$' 2>&1
 	)" || {
 		ret=$?
 		loge "$ver, err=$ret."
