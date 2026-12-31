@@ -136,49 +136,49 @@ The public functions are, in alphabetical order:
 {url-base}#L341[`die`],
 {url-base}#L350[`dng2jpg`],
 {url-base}#L359[`echo`],
-{url-base}#L379[`ellipsize`],
-{url-base}#L419[`file_exists`],
-{url-base}#L449[`gitfix`],
-{url-base}#L466[`gitlog`],
-{url-base}#L491[`handle_pipefails`],
-{url-base}#L503[`heic2jpg`],
-{url-base}#L511[`inside`],
-{url-base}#L531[`isempty`],
-{url-base}#L560[`isfunc`],
-{url-base}#L577[`isnumber`],
-{url-base}#L594[`isreadable`],
-{url-base}#L622[`isroot`],
-{url-base}#L636[`issolid`],
-{url-base}#L683[`iswritable`],
-{url-base}#L718[`log`],
-{url-base}#L728[`loge`],
-{url-base}#L737[`logw`],
-{url-base}#L747[`map_del`],
-{url-base}#L766[`map_get`],
-{url-base}#L794[`map_put`],
-{url-base}#L815[`nmea2gpx`],
-{url-base}#L829[`pdf2jpg`],
-{url-base}#L834[`pdf2png`],
-{url-base}#L856[`prettytable`],
-{url-base}#L878[`prettyuptime`],
-{url-base}#L904[`realdir`],
-{url-base}#L919[`realpath`],
-{url-base}#L938[`retry`],
-{url-base}#L976[`rev`],
-{url-base}#L995[`semver`],
-{url-base}#L1035[`should_continue`],
-{url-base}#L1076[`timestamp`],
-{url-base}#L1096[`tolog`],
-{url-base}#L1102[`tologe`],
-{url-base}#L1115[`tolower`],
-{url-base}#L1137[`totsout`],
-{url-base}#L1143[`tsout`],
-{url-base}#L1152[`url_exists`],
-{url-base}#L1180[`user_exists`],
-{url-base}#L1218[`var_exists`],
-{url-base}#L1258[`ver_ge`],
-{url-base}#L1283[`vid2aud`],
-{url-base}#L1346[`ytda`].
+{url-base}#L380[`ellipsize`],
+{url-base}#L423[`file_exists`],
+{url-base}#L453[`gitfix`],
+{url-base}#L470[`gitlog`],
+{url-base}#L495[`handle_pipefails`],
+{url-base}#L507[`heic2jpg`],
+{url-base}#L515[`inside`],
+{url-base}#L535[`isempty`],
+{url-base}#L564[`isfunc`],
+{url-base}#L581[`isnumber`],
+{url-base}#L598[`isreadable`],
+{url-base}#L626[`isroot`],
+{url-base}#L640[`issolid`],
+{url-base}#L687[`iswritable`],
+{url-base}#L722[`log`],
+{url-base}#L732[`loge`],
+{url-base}#L741[`logw`],
+{url-base}#L751[`map_del`],
+{url-base}#L770[`map_get`],
+{url-base}#L798[`map_put`],
+{url-base}#L819[`nmea2gpx`],
+{url-base}#L833[`pdf2jpg`],
+{url-base}#L838[`pdf2png`],
+{url-base}#L860[`prettytable`],
+{url-base}#L882[`prettyuptime`],
+{url-base}#L908[`realdir`],
+{url-base}#L923[`realpath`],
+{url-base}#L942[`retry`],
+{url-base}#L980[`rev`],
+{url-base}#L999[`semver`],
+{url-base}#L1039[`should_continue`],
+{url-base}#L1080[`timestamp`],
+{url-base}#L1100[`tolog`],
+{url-base}#L1106[`tologe`],
+{url-base}#L1119[`tolower`],
+{url-base}#L1141[`totsout`],
+{url-base}#L1147[`tsout`],
+{url-base}#L1156[`url_exists`],
+{url-base}#L1184[`user_exists`],
+{url-base}#L1222[`var_exists`],
+{url-base}#L1262[`ver_ge`],
+{url-base}#L1287[`vid2aud`],
+{url-base}#L1350[`ytda`].
 
 Global variables carry the `BASE_` prefix.
 Clients may use them and should place temporary files under `$BASE_WIP`.
@@ -249,9 +249,9 @@ log I\'m using the shellbase.
 ----
 
 The framework provides three loggers:
-{url-base}#L718[`log`] for information,
-{url-base}#L728[`loge`] for errors, and
-{url-base}#L737[`logw`] for warnings.
+{url-base}#L722[`log`] for information,
+{url-base}#L732[`loge`] for errors, and
+{url-base}#L741[`logw`] for warnings.
 Each logger writes to standard error.
 In non-interactive mode, it also appends the message to the log file with a
 one-letter level tag: `i` for information, `e` for errors, and `w` for
@@ -278,7 +278,7 @@ eval "$(
 log I\'m using the shellbase.
 ----
 
-{url-base}#L856[`prettytable`] example:
+{url-base}#L860[`prettytable`] example:
 
 [,sh]
 ----

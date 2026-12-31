@@ -58,7 +58,7 @@ BASE_RC_CON_TO=13
 BASE_RC_DIE_NO=10
 BASE_RC_MAXVAL=127
 BASE_SHOULD_CON=false
-BASE_VERSION=0.9.20261227
+BASE_VERSION=0.9.20261231
 
 # Removes every file other than mp3, m4a, and flac under the current directory,
 # then removes empty directories. Asks for confirmation first, and declining is
@@ -372,9 +372,10 @@ echo() {
 
 # Truncates a string to a given maximum length, inserting an ellipsis in the
 # middle if necessary. A string that already fits is returned unchanged. The
-# result never exceeds the maximum, except that a maximum below 3 still yields
-# the three-character ellipsis. Relies on the awk command, which exists on any
-# POSIX system. The implementation is inspired by yegor256's ellipsized:
+# result never exceeds the maximum, so a maximum below 3 yields only that many
+# dots. The string reaches awk through the environment, which keeps its
+# backslashes intact. Relies on the awk command, which exists on any POSIX
+# system. The implementation is inspired by yegor256's ellipsized:
 #  https://github.com/yegor256/ellipsized
 ellipsize() {
 	[ $# -eq 2 ] || {
@@ -390,15 +391,18 @@ ellipsize() {
 		printf %s "$str"
 		return
 	}
+	[ "$max" -lt 3 ] && {
+		printf %."$max"s ...
+		return
+	}
 	beg=$(((max - 3) / 2))
 	end=$beg
 	[ $((beg + end + 3)) -lt "$max" ] && beg=$((beg + 1))
-	[ "$beg" -gt "$max" ] && beg=$max
-	awk \
+	S="$str" awk \
 		-v b="$beg" \
 		-v e="$end" \
-		-v s="$str" \
 		'BEGIN {
+			s = ENVIRON["S"]
 			n = length(s)
 			p = (b > 0) ? substr(s, 1, b) : ""
 			q = (e > 0) ? substr(s, n - e + 1) : ""

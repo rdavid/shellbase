@@ -4,7 +4,8 @@
 # SPDX-License-Identifier: 0BSD
 #
 # Verifies that ellipsize returns the original string when it already fits,
-# and truncates with a middle ellipsis otherwise.
+# truncates with a middle ellipsis otherwise, never exceeds the maximum, and
+# keeps backslashes intact.
 #
 # File not following:
 #  shellcheck disable=SC1090
@@ -25,4 +26,17 @@ printf %s\\n "$OUT"
 [ "$OUT" = '...' ]
 OUT="$(ellipsize "$INP" 2)"
 printf %s\\n "$OUT"
-[ "$OUT" = '...' ]
+[ "$OUT" = '..' ]
+OUT="$(ellipsize "$INP" 1)"
+printf %s\\n "$OUT"
+[ "$OUT" = '.' ]
+OUT="$(ellipsize "$INP" 0)"
+printf %s\\n "$OUT"
+[ -z "$OUT" ]
+INP='C:\new\tab\\x'
+OUT="$(ellipsize "$INP" 14)"
+printf %s\\n "$OUT"
+[ "$OUT" = "$INP" ]
+OUT="$(ellipsize "$INP" 10)"
+printf %s\\n "$OUT"
+[ "$OUT" = 'C:\n...\\x' ]
