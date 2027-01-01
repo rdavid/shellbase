@@ -1,5 +1,5 @@
 # vi: lbr noet sw=2 ts=2 tw=79 wrap
-# SPDX-FileCopyrightText: 2020-2026 David Rabkin
+# SPDX-FileCopyrightText: 2020-2027 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
 # shellbase is a Unix shell framework for logging, validation, signal
@@ -58,7 +58,7 @@ BASE_RC_CON_TO=13
 BASE_RC_DIE_NO=10
 BASE_RC_MAXVAL=127
 BASE_SHOULD_CON=false
-BASE_VERSION=0.9.20261231
+BASE_VERSION=0.9.20270101
 
 # Removes every file other than mp3, m4a, and flac under the current directory,
 # then removes empty directories. Asks for confirmation first, and declining is
@@ -1348,14 +1348,25 @@ Total $cnt file$end"
 }
 
 # Downloads a video from YouTube or another host supported by yt-dlp. Passes
-# all parameters to yt-dlp.
+# all parameters to yt-dlp. Embeds chapters, metadata, subtitles, and the
+# thumbnail into an MKV file.
 ytda() {
 	cmd_run yt-dlp \
-		--add-metadata \
+		--concurrent-fragments 4 \
 		--cookies-from-browser chrome \
-		--format bestvideo+bestaudio/best \
-		--merge-output-format mp4 \
+		--embed-chapters \
+		--embed-metadata \
+		--embed-subs \
+		--embed-thumbnail \
+		--file-access-retries 10 \
+		--format 'bestvideo*+bestaudio/best' \
+		--format-sort res \
+		--merge-output-format mkv \
 		--output "%(uploader)s-%(upload_date)s-%(title)s.%(ext)s" \
+		--retry-sleep http:exp=1:120 \
+		--sponsorblock-mark sponsor \
+		--sub-langs 'en.*,he.*' \
+		--trim-filenames 120 \
 		"$@"
 }
 
@@ -1503,7 +1514,7 @@ base_display_warranty() {
 	local war
 	war="$(
 		cat <<-EOM 2>&1
-			Copyright 2020-2026 David Rabkin
+			Copyright 2020-2027 David Rabkin
 
 			Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.
 

@@ -1,0 +1,36 @@
+#!/bin/sh
+# vi: lbr noet sw=2 ts=2 tw=79 wrap
+# SPDX-FileCopyrightText: 2027 David Rabkin
+# SPDX-License-Identifier: 0BSD
+#
+# Verifies that ytda passes the ydata options and its own parameters to
+# yt-dlp. A stub replaces yt-dlp and records its arguments, so the test needs
+# no network.
+#
+# File not following:
+#  shellcheck disable=SC1090
+BSH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)"/../lib/base.sh
+. "$BSH"
+BIN="$BASE_WIP"/bin
+ARG="$BASE_WIP"/arg
+mkdir "$BIN" || die 1
+cat <<EOM >"$BIN"/yt-dlp || die 2
+#!/bin/sh
+printf '%s\n' "\$@" >"$ARG"
+EOM
+chmod +x "$BIN"/yt-dlp || die 3
+PATH="$BIN:$PATH"
+ytda https://example.com/v || die Expected ytda to succeed.
+for opt in \
+	--embed-chapters \
+	--embed-metadata \
+	--embed-subs \
+	--embed-thumbnail \
+	--sponsorblock-mark \
+	'bestvideo*+bestaudio/best' \
+	mkv \
+	'en.*,he.*' \
+	https://example.com/v; do
+	grep -Fqx -- "$opt" "$ARG" || die Expected yt-dlp to get "$opt".
+done
+log Ytda passed the expected options.
